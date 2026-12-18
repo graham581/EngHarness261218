@@ -36,10 +36,6 @@ flowchart LR
     proxyV["kit model proxy :4000"]
   end
   vertex[("Vertex AI, project engharness-ple\ngemma-4-26b / gemini-3.8-flash /\ngemini-4-argon (submission)")]
-  subgraph pi["Raspberry Pi (one-off demo)"]
-    tiny["small local model\nkit smoke task only"]
-  end
   dev --> proxyM --> vertex
   runs --> proxyV --> vertex
-  dev -. "kit check --model-base-url" .-> tiny
 ```
