@@ -55,11 +55,15 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM", "PT", "RUF"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["engharness", "ops"]
+# ops/killswitch/main.py imports its sibling as a top-level module when deployed.
+known-local-folder = ["decision"]
 
 # --- Types -------------------------------------------------------------------
 
 [tool.pyright]
 include = ["src", "tests", "ops"]
+# Cloud glue whose Google libraries are installed only in the deployed function.
+exclude = ["ops/killswitch/main.py"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 venvPath = "."
