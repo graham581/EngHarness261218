@@ -8,3 +8,9 @@ runs/
 
 # Local browser-tooling state (machine-specific)
 .cdp-tools/
+
+# Python tooling caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
