@@ -35,10 +35,11 @@ packages = ["src/engharness"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = ["--strict-markers", "--import-mode=importlib"]
 
 [tool.coverage.run]
-source = ["engharness"]
+source = ["engharness", "ops"]
 branch = true
 
 # --- Lint and format ---------------------------------------------------------
@@ -53,12 +54,12 @@ extend-exclude = ["serve.py", "taskbridge.py"]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "PT", "RUF"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["engharness"]
+known-first-party = ["engharness", "ops"]
 
 # --- Types -------------------------------------------------------------------
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "ops"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 venvPath = "."
