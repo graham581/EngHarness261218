@@ -20,7 +20,7 @@ jobs:
       - name: Types
         run: uv run pyright
       - name: Shell scripts
-        run: uvx --from shellcheck-py shellcheck ops/vm/*.sh
+        run: uvx --from shellcheck-py shellcheck ops/vm/*.sh ops/killswitch/*.sh
       - name: Layering
         run: uv run lint-imports
       - name: Tests
