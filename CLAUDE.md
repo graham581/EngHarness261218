@@ -7,7 +7,7 @@ The journey is filmed for a YouTube channel, so the process is part of the produ
 ## Decisions in force
 
 - Model: **`google-cloud/gemini-4-argon` only**, via Vertex AI in GCP project `engharness-ple`.
-  No local models. (ADR-001 will record this.)
+  No local models. See `docs/adr/001-cloud-models-and-two-machine-setup.md`.
 - The harness is a design assistant. It never purchases anything.
 - **The model never does arithmetic.** The maths engine computes every number, with units
   and a source.
