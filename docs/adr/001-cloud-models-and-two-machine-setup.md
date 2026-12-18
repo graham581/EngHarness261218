@@ -1,6 +1,6 @@
 # ADR-001: Cloud model ladder, Gemini 4 Argon submission, and a two-machine setup
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-18
 - Supersedes: the local-model plan in `HANDOVER-20261218-engstream-kickoff.md`
   (section 2 "Local-model hook", section 4, open items 4 and 5)
