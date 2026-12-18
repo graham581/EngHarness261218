@@ -70,7 +70,14 @@ gc functions deploy "$FUNCTION" \
 budget=$(gcloud billing budgets list --billing-account="$BILLING_ACCOUNT" \
   --billing-project="$PROJECT" --filter="displayName='$BUDGET_NAME'" --format="value(name)")
 [[ -n $budget ]] || { echo "Budget '$BUDGET_NAME' not found"; exit 1; }
-gcloud billing budgets update "$budget" --billing-project="$PROJECT" \
-  --notifications-rule-pubsub-topic="projects/$PROJECT/topics/$TOPIC" >/dev/null
+topic_path="projects/$PROJECT/topics/$TOPIC"
+linked=$(gcloud billing budgets describe "$budget" --billing-project="$PROJECT" \
+  --format="value(notificationsRule.pubsubTopic)")
+if [[ $linked != "$topic_path" ]]; then
+  # Linking lets Google's billing account publish to the topic. If the org's
+  # domain restricted sharing blocks it, see ops/killswitch/README.md.
+  gcloud billing budgets update "$budget" --billing-project="$PROJECT" \
+    --notifications-rule-pubsub-topic="$topic_path" >/dev/null
+fi
 
 echo "Kill switch deployed: cap $CAP $CAP_CURRENCY, dry run: $DRY_RUN."

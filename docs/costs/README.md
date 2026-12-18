@@ -1,7 +1,8 @@
 # Cost log
 
 Every run costs money (ADR-001). Budget alert: AUD 450 for project `engharness-ple`,
-emails at 50%, 90% and 100%. A budget only warns; it never stops spending.
+emails at 50%, 90% and 100%. The budget itself only warns; the **kill switch disables
+billing on the project at AUD 400 a month** (`ops/killswitch/`), with hours of lag.
 
 ## What bills
 
@@ -11,6 +12,7 @@ emails at 50%, 90% and 100%. A budget only warns; it never stops spending.
 | VM disk (300 GB pd-balanced) | Always, until the VM is deleted, even while stopped |
 | Vertex AI model calls (all three ladder rungs and the judge) | Per token, from the Mac or the VM |
 | Secret Manager (`hf-token`) | Negligible |
+| Billing kill switch (function, topic) | Negligible; see `ops/killswitch/README.md` |
 
 Check current prices in the Google Cloud console (Billing → Reports) rather than
 trusting figures copied here.
