@@ -13,7 +13,7 @@ C4Context
 
   System_Ext(evaluator, "PLE evaluator", "Kaggle/PLE task runner: sends tasks over WebSocket, grades the deliverables")
   System_Ext(taskenv, "Task container", "Per-task files and MCP servers (documents, spreadsheets, email, CAD); no network")
-  System_Ext(vertex, "Vertex AI: Gemini 4 Argon", "The only model; reached via the kit model proxy (local) or the competition gateway (scored runs)")
+  System_Ext(vertex, "Vertex AI: model ladder", "gemma-4-26b, gemini-3.8-flash, gemini-4-argon (submission); via the kit model proxy (local) or the competition gateway (scored runs)")
   System_Ext(github, "GitHub", "Public repo, CI, and the submitted commit with artifacts/")
 
   Rel(evaluator, harness, "Starts tasks, receives done", "WebSocket")
@@ -35,7 +35,11 @@ flowchart LR
     runs["eval/run.py: full dev + holdout runs"]
     proxyV["kit model proxy :4000"]
   end
-  vertex[("Vertex AI\nGemini 4 Argon\nproject engharness-ple")]
+  vertex[("Vertex AI, project engharness-ple\ngemma-4-26b / gemini-3.8-flash /\ngemini-4-argon (submission)")]
+  subgraph pi["Raspberry Pi (one-off demo)"]
+    tiny["small local model\nkit smoke task only"]
+  end
   dev --> proxyM --> vertex
   runs --> proxyV --> vertex
+  dev -. "kit check --model-base-url" .-> tiny
 ```
