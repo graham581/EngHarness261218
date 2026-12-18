@@ -19,6 +19,8 @@ jobs:
         run: uv run ruff format --check
       - name: Types
         run: uv run pyright
+      - name: Shell scripts
+        run: uvx --from shellcheck-py shellcheck ops/vm/*.sh ops/killswitch/*.sh
       - name: Layering
         run: uv run lint-imports
       - name: Tests

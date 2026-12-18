@@ -22,7 +22,8 @@ serve.py, taskbridge.py   kit starter (from google-research/ple plan-verify), no
 submission.yaml           entry declaration; requirements.txt is what the kit installs
 src/engharness/           layered package, top to bottom:
   protocol/ -> orchestration/ -> roles/ -> tools/ -> maths/
-tests/                    mirrors src/engharness/
+tests/                    mirrors src/engharness/ (and ops/)
+ops/                      eval VM: idle_stop.py, vm/vm.sh, vm/startup.sh; costs in docs/costs/
 docs/adr/                 decisions        docs/mistakes/   mistakes log
 docs/diagrams/            Mermaid/PlantUML, versioned with the code
 ```
